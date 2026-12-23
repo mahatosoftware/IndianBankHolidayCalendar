@@ -19,12 +19,30 @@ class LeaveSuggestion {
 class LeaveOptimizer {
   final List<HolidayItem> holidays;
   final int year;
+  final bool fiveDayBanking;
+  final Map<int, HolidayItem> _holidaysByDateKey;
 
-  LeaveOptimizer({required this.holidays, required this.year});
+  LeaveOptimizer({
+    required this.holidays,
+    required this.year,
+    this.fiveDayBanking = false,
+  }) : _holidaysByDateKey = _indexHolidays(holidays);
+
+  static int _dateKey(DateTime date) =>
+      date.year * 10000 + date.month * 100 + date.day;
+
+  static Map<int, HolidayItem> _indexHolidays(List<HolidayItem> holidays) {
+    final map = <int, HolidayItem>{};
+    for (final h in holidays) {
+      map.putIfAbsent(_dateKey(h.date), () => h);
+    }
+    return map;
+  }
 
   bool isWeekend(DateTime date) {
     if (date.weekday == DateTime.sunday) return true;
     if (date.weekday == DateTime.saturday) {
+      if (fiveDayBanking) return true;
       // Consider 2nd and 4th Saturdays as bank holidays (typical standard)
       int order = (date.day - 1) ~/ 7 + 1;
       if (order == 2 || order == 4) return true;
@@ -33,14 +51,7 @@ class LeaveOptimizer {
   }
 
   HolidayItem? getHoliday(DateTime date) {
-    for (var h in holidays) {
-      if (h.date.year == date.year &&
-          h.date.month == date.month &&
-          h.date.day == date.day) {
-        return h;
-      }
-    }
-    return null;
+    return _holidaysByDateKey[_dateKey(date)];
   }
 
   bool isOffDay(DateTime date) {

@@ -16,16 +16,13 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "in.mahato.bankholiday"
-    compileSdk = 36
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     signingConfigs {
@@ -53,11 +50,11 @@ android {
             signingConfig = signingConfigs.getByName("release")
         }
     }
+}
 
-    packaging {
-        jniLibs {
-            keepDebugSymbols.add("**/*.so")
-        }
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 
@@ -66,6 +63,7 @@ flutter {
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     implementation("com.android.billingclient:billing:9.1.0")
     implementation("com.android.billingclient:billing-ktx:9.1.0")
 }

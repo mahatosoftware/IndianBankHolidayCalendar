@@ -1,0 +1,103 @@
+{
+  "@@locale": "en",
+  "appTitle": "Indian Bank Holiday Calendar",
+  "planYourDaysBetter": "Plan your days better",
+  "welcome": "Welcome",
+  "personalizeExperience": "Let's personalize your experience!",
+  "areYouABanker": "Are you a banker?",
+  "iAmABanker": "I am a Banker",
+  "iAmABankerSubtitle": "Get advanced leave insights & holiday combos",
+  "iAmNotABanker": "I am not a Banker",
+  "iAmNotABankerSubtitle": "View standard holiday calendar",
+  "bankerHolidayOptimizer": "Banker Holiday Optimizer",
+  "year": "Year",
+  "month": "Month",
+  "state": "State",
+  "region": "Region",
+  "all": "All",
+  "resetFilters": "Reset Filters",
+  "searchHolidaysHint": "Search holidays by name, state, or region...",
+  "calendarView": "Calendar",
+  "upcomingView": "Upcoming",
+  "selectDayToView": "Select a day to view holidays",
+  "noHolidaysOnDay": "No bank holidays on this day",
+  "noHolidaysFound": "No holidays match your filters",
+  "bankOpenToday": "Banks are OPEN today",
+  "bankClosedToday": "Banks are CLOSED today",
+  "closedSunday": "Sunday (Weekly Off)",
+  "closedSecondFourthSat": "{ordinal} Saturday (Bank Holiday)",
+  "@closedSecondFourthSat": {
+    "placeholders": {
+      "ordinal": {
+        "type": "String"
+      }
+    }
+  },
+  "closedFiveDaySat": "Saturday (5-Day Banking Off)",
+  "openWorkingSaturday": "{ordinal} Saturday (Working Day)",
+  "@openWorkingSaturday": {
+    "placeholders": {
+      "ordinal": {
+        "type": "String"
+      }
+    }
+  },
+  "openRegularWorkingDay": "Regular working day",
+  "selectStateForAccuracy": "Tip: Select your state for accurate local status",
+  "legendHoliday": "Holiday",
+  "legendSatOff": "2nd/4th Sat",
+  "legendSunday": "Sunday",
+  "leaveOptimizerInsights": "Leave Optimizer Insights",
+  "desiredLeaveDays": "Desired Leave Days:",
+  "fiveDayBankingMode": "5-Day Banking Week (All Saturdays Off)",
+  "yearRoundView": "Show Best Long Weekends Across Full Year",
+  "topSuggestions": "Top Suggestions for longest contiguous break:",
+  "noStreaksFound": "No meaningful consecutive streaks found for {days} leave day(s).",
+  "@noStreaksFound": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "daysOff": "{count} Days Off",
+  "@daysOff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "takeLeavesOn": "Take leaves on: {dates}",
+  "@takeLeavesOn": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "includesHolidays": "Includes: {names}",
+  "@includesHolidays": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePlan": "Share Plan",
+  "exportCalendar": "Add to Calendar",
+  "remindMe": "Remind Me",
+  "reminderSet": "Reminder scheduled for {title}",
+  "@reminderSet": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderPastDate": "Cannot set reminder for a past date",
+  "share": "Share",
+  "language": "Language",
+  "english": "English",
+  "hindi": "हिन्दी"
+}

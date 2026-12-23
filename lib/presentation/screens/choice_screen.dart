@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:bankholiday/l10n/app_localizations.dart';
+import '../../domain/providers.dart';
+import '../widgets/language_menu_button.dart';
 
-class ChoiceScreen extends StatelessWidget {
+class ChoiceScreen extends ConsumerWidget {
   const ChoiceScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
-        title: const Text('Welcome'),
+        title: Text(l10n.welcome),
         centerTitle: true,
+        actions: const [
+          LanguageMenuButton(),
+        ],
       ),
       body: SafeArea(
         child: Padding(
@@ -20,7 +29,7 @@ class ChoiceScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Let\'s personalize your experience!',
+                l10n.personalizeExperience,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -28,7 +37,7 @@ class ChoiceScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Are you a banker?',
+                l10n.areYouABanker,
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
@@ -37,18 +46,32 @@ class ChoiceScreen extends StatelessWidget {
               const SizedBox(height: 48),
               _buildChoiceCard(
                 context,
-                title: 'I am a Banker',
-                subtitle: 'Get advanced leave insights \u0026 holiday combos',
+                title: l10n.iAmABanker,
+                subtitle: l10n.iAmABankerSubtitle,
                 icon: Icons.account_balance_rounded,
-                onTap: () => context.go('/banker-calendar'),
+                onTap: () async {
+                  await ref
+                      .read(preferencesServiceProvider)
+                      .setUserRole('banker');
+                  if (context.mounted) {
+                    context.go('/banker-calendar');
+                  }
+                },
               ),
               const SizedBox(height: 24),
               _buildChoiceCard(
                 context,
-                title: 'I am not a Banker',
-                subtitle: 'View standard holiday calendar',
+                title: l10n.iAmNotABanker,
+                subtitle: l10n.iAmNotABankerSubtitle,
                 icon: Icons.person_rounded,
-                onTap: () => context.go('/home'),
+                onTap: () async {
+                  await ref
+                      .read(preferencesServiceProvider)
+                      .setUserRole('standard');
+                  if (context.mounted) {
+                    context.go('/home');
+                  }
+                },
               ),
             ],
           ),
@@ -66,7 +89,7 @@ class ChoiceScreen extends StatelessWidget {
   }) {
     return Card(
       elevation: 4,
-      shadowColor: Colors.black.withOpacity(0.1),
+      shadowColor: Colors.black.withValues(alpha: 0.1),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

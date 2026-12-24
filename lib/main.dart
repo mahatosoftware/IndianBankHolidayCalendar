@@ -8,11 +8,13 @@ import 'package:bankholiday/l10n/app_localizations.dart';
 import 'core/router.dart';
 import 'core/theme.dart';
 import 'domain/providers.dart';
+import 'services/ad_config.dart';
 import 'services/preferences_service.dart';
 import 'services/reminder_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await AdConfig.init();
   MobileAds.instance.initialize();
   await ReminderService.instance.init();
   final prefs = await SharedPreferences.getInstance();

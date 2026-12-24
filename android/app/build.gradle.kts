@@ -14,6 +14,18 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+val adsConfigFile = rootProject.file("../assets/ads_config.json")
+val adsConfigText = if (adsConfigFile.exists()) adsConfigFile.readText() else ""
+fun extractAdmobAppId(section: String): String {
+    val sectionRegex = Regex(""""$section"\s*:\s*\{([^}]*)\}""", RegexOption.DOT_MATCHES_ALL)
+    val sectionBody = sectionRegex.find(adsConfigText)?.groupValues?.get(1) ?: return "ca-app-pub-3940256099942544~3347511713"
+    return Regex(""""androidAppId"\s*:\s*"([^"]+)"""")
+        .find(sectionBody)?.groupValues?.get(1)
+        ?: "ca-app-pub-3940256099942544~3347511713"
+}
+val debugAdmobAndroidAppId = extractAdmobAppId("debug")
+val releaseAdmobAndroidAppId = extractAdmobAppId("release")
+
 android {
     namespace = "in.mahato.bankholiday"
     compileSdk = 37
@@ -43,11 +55,17 @@ android {
         targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["admobAppId"] = debugAdmobAndroidAppId
     }
 
     buildTypes {
         release {
+            manifestPlaceholders["admobAppId"] = releaseAdmobAndroidAppId
             signingConfig = signingConfigs.getByName("release")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }

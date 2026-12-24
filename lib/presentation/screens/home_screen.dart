@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:bankholiday/l10n/app_localizations.dart';
 import '../../domain/providers.dart';
 import '../widgets/bank_status_banner.dart';
+import '../widgets/banner_ad_widget.dart';
 import '../widgets/holiday_calendar_view.dart';
 import '../widgets/language_menu_button.dart';
 
@@ -49,6 +50,7 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
       ),
+      bottomNavigationBar: const BannerAdWidget(),
     );
   }
 

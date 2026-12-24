@@ -7,6 +7,7 @@ import '../../data/models/holiday_item.dart';
 import '../../domain/providers.dart';
 import '../../utils/bank_status_helper.dart';
 import 'holiday_card.dart';
+import 'native_ad_card.dart';
 
 class HolidayCalendarView extends ConsumerStatefulWidget {
   final bool isBankerView;
@@ -151,8 +152,21 @@ class _HolidayCalendarViewState extends ConsumerState<HolidayCalendarView> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: visibleCount,
-                    itemBuilder: (context, index) =>
-                        HolidayCard(holiday: holidays[index]),
+                    itemBuilder: (context, index) {
+                      final card = HolidayCard(holiday: holidays[index]);
+                      final shouldInsertAd = (index == 2 ||
+                              (index > 2 && (index - 2) % 8 == 0)) &&
+                          index < visibleCount - 1;
+                      if (!shouldInsertAd) return card;
+                      return Column(
+                        children: [
+                          card,
+                          NativeAdCard(
+                            key: ValueKey('upcoming-native-ad-$index'),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                   if (remaining > 0)
                     Padding(
@@ -365,7 +379,18 @@ class _HolidayCalendarViewState extends ConsumerState<HolidayCalendarView> {
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: selectedHolidays.length,
                     itemBuilder: (context, index) {
-                      return HolidayCard(holiday: selectedHolidays[index]);
+                      final card = HolidayCard(holiday: selectedHolidays[index]);
+                      final shouldInsertAd =
+                          index == 2 && selectedHolidays.length > 3;
+                      if (!shouldInsertAd) return card;
+                      return Column(
+                        children: [
+                          card,
+                          NativeAdCard(
+                            key: ValueKey('day-native-ad-$index'),
+                          ),
+                        ],
+                      );
                     },
                   )
                 else if (_selectedDay != null)

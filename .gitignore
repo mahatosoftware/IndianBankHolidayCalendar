@@ -46,3 +46,19 @@ app.*.map.json
 
 # Automatically generated signing properties
 /android/key.properties
+
+# Confidential config, secrets, and signing credentials
+/assets/ads_config.json
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+*service-account*.json
+**/google-services.json
+**/GoogleService-Info.plist

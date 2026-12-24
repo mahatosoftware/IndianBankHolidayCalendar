@@ -9,8 +9,10 @@ import '../../services/calendar_export_service.dart';
 import '../../utils/bank_status_helper.dart';
 import '../../utils/leave_optimizer.dart';
 import '../widgets/bank_status_banner.dart';
+import '../widgets/banner_ad_widget.dart';
 import '../widgets/holiday_calendar_view.dart';
 import '../widgets/language_menu_button.dart';
+import '../widgets/native_ad_card.dart';
 
 class BankerCalendarScreen extends ConsumerStatefulWidget {
   const BankerCalendarScreen({super.key});
@@ -95,6 +97,7 @@ class _BankerCalendarScreenState extends ConsumerState<BankerCalendarScreen> {
             ],
           ),
         ),
+        bottomNavigationBar: const BannerAdWidget(),
       ),
     );
   }
@@ -283,9 +286,29 @@ class _BankerCalendarScreenState extends ConsumerState<BankerCalendarScreen> {
                           ),
                         ),
                         const SizedBox(height: 12),
-                        ...suggestions.take(maxCount).map((suggestion) {
-                          return _buildSuggestionTile(context, suggestion, l10n);
-                        }),
+                        ...() {
+                          final visibleSuggestions =
+                              suggestions.take(maxCount).toList();
+                          final widgets = <Widget>[];
+                          for (var i = 0; i < visibleSuggestions.length; i++) {
+                            widgets.add(
+                              _buildSuggestionTile(
+                                context,
+                                visibleSuggestions[i],
+                                l10n,
+                              ),
+                            );
+                            if (i == 1 && visibleSuggestions.length > 2) {
+                              widgets.add(
+                                const NativeAdCard(
+                                  key: ValueKey('optimizer-native-ad'),
+                                  margin: EdgeInsets.symmetric(vertical: 8),
+                                ),
+                              );
+                            }
+                          }
+                          return widgets;
+                        }(),
                       ],
                     ],
                   ),

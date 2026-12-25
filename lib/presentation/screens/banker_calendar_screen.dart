@@ -8,7 +8,6 @@ import '../../domain/providers.dart';
 import '../../services/calendar_export_service.dart';
 import '../../utils/bank_status_helper.dart';
 import '../../utils/leave_optimizer.dart';
-import '../widgets/bank_status_banner.dart';
 import '../widgets/banner_ad_widget.dart';
 import '../widgets/holiday_calendar_view.dart';
 import '../widgets/language_menu_button.dart';
@@ -76,7 +75,6 @@ class _BankerCalendarScreenState extends ConsumerState<BankerCalendarScreen> {
                 ),
                 child: Column(
                   children: [
-                    const BankStatusBanner(isBankerView: true),
                     _buildSearchAndFilters(context, ref, l10n),
                     const HolidayCalendarView(isBankerView: true),
                   ],
@@ -88,7 +86,6 @@ class _BankerCalendarScreenState extends ConsumerState<BankerCalendarScreen> {
                 ),
                 child: Column(
                   children: [
-                    const BankStatusBanner(isBankerView: true),
                     _buildSearchAndFilters(context, ref, l10n),
                     _buildOptimizerInsights(context, ref, l10n),
                   ],
